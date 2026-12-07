@@ -16,6 +16,7 @@ import TransactionModal from "./components/TransactionModal";
 import TransactionsHistoryView from "./components/TransactionsHistoryView";
 import ReportView from "./components/ReportView";
 import SettingsView from "./components/SettingsView";
+import MonthlySalesTarget from "./components/MonthlySalesTarget";
 import DateRangeModal from "./components/DateRangeModal";
 import TransactionDetailModal from "./components/TransactionDetailModal";
 import { useTransactions } from "./hooks/useTransactions";
@@ -58,7 +59,7 @@ function DashboardApp() {
     endDate: defaultMonthRange.endDate,
   });
 
-  const [lastUpdated, setLastUpdated] = useState("Real-time Supabase");
+  const [salesTargetRevision, setSalesTargetRevision] = useState(0);
 
   // Determine current effective date range based on activePeriod
   const { effectiveStartDate, effectiveEndDate, periodLabel, prevStartDate, prevEndDate, prevPeriodLabel } =
@@ -240,11 +241,7 @@ function DashboardApp() {
   const handleSaveTransaction = async (formData) => {
     try {
       await addTransaction(formData);
-      const now = new Date();
-      const timeStr = `${String(now.getHours()).padStart(2, "0")}:${String(
-        now.getMinutes()
-      ).padStart(2, "0")} WIB`;
-      setLastUpdated(`Hari ini, ${timeStr}`);
+      setSalesTargetRevision(value => value + 1);
       showToast(
         `Transaksi senilai ${formData.amount.toLocaleString("id-ID")} berhasil dicatat ke Supabase.`,
         "success",
@@ -261,6 +258,7 @@ function DashboardApp() {
   const handleDeleteTransaction = async (id) => {
     try {
       await removeTransaction(id);
+      setSalesTargetRevision(value => value + 1);
       showToast("Transaksi berhasil dihapus dari sistem.", "delete", "Transaksi Dihapus");
       refreshTransactions();
       fetchMonthlyPerformanceData();
@@ -327,11 +325,13 @@ function DashboardApp() {
             {/* KPI Cards (2x2 Grid) */}
             <KpiCards
               financials={financials}
-              lastUpdated={lastUpdated}
               comparisons={comparisons}
             />
 
             {/* Line Chart Tren Transaksi Mingguan */}
+            <MonthlySalesTarget key={business?.id} revision={salesTargetRevision}
+              startDate={effectiveStartDate} endDate={effectiveEndDate} />
+
             <WeeklyLineChart
               financials={monthlyFinancials || financials}
               periodLabel={monthlyPeriodLabel}

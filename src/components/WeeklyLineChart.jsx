@@ -341,9 +341,6 @@ export default function WeeklyLineChart({ financials, periodLabel = "Bulan Ini" 
             </strong>
           </span>
         </div>
-        <span className="text-xs text-secondary font-medium">
-          Dihitung real-time dari 4 siklus minggu kalender
-        </span>
       </div>
     </div>
   );

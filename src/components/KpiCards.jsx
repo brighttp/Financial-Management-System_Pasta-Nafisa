@@ -3,7 +3,6 @@ import { formatIDR } from "../utils/currencyFormatter";
 
 export default function KpiCards({
   financials,
-  lastUpdated = "Real-time Supabase",
   comparisons,
 }) {
   const {
@@ -29,9 +28,6 @@ export default function KpiCards({
         <h2 className="text-headline-sm font-headline-sm text-on-surface">
           Ikhtisar Kas &amp; Margin
         </h2>
-        <span className="text-[11px] sm:text-label-sm font-label-sm text-secondary">
-          Diperbarui: {lastUpdated}
-        </span>
       </div>
 
       <div className="grid grid-cols-2 gap-2.5 sm:gap-3 md:gap-4">
