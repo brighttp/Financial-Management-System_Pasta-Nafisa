@@ -7,11 +7,12 @@ export async function getMonthlyRecordedIncome(businessId, period) {
   if (!businessId) throw new Error('Bisnis belum dipilih.');
   const { start, end } = monthlyDateRange(period);
   let total = 0;
+  const dailyIncome = {};
   let offset = 0;
   let expected;
   do {
     const { data, error, count } = await supabase.from('financial_transactions')
-      .select('id, amount', { count: 'exact' })
+      .select('id, amount, transaction_date', { count: 'exact' })
       .eq('business_id', businessId).eq('type', 'income')
       .gte('transaction_date', start).lte('transaction_date', end)
       .order('id').range(offset, offset + 499);
@@ -25,8 +26,10 @@ export async function getMonthlyRecordedIncome(businessId, period) {
       const amount = Number(row.amount);
       if (!Number.isFinite(amount) || amount < 0) throw new Error('Ada nominal pemasukan yang tidak valid.');
       total += amount;
+      const day = row.transaction_date.slice(0, 10);
+      dailyIncome[day] = (dailyIncome[day] || 0) + amount;
     }
     offset += data?.length || 0;
   } while (offset < expected);
-  return { total, records: offset };
+  return { total, dailyIncome, records: offset };
 }

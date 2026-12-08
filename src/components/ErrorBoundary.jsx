@@ -17,19 +17,19 @@ export default class ErrorBoundary extends React.Component {
   render() {
     if (this.state.hasError) {
       return (
-        <div className="min-h-screen bg-slate-950 text-white flex flex-col items-center justify-center p-4 selection:bg-primary">
-          <div className="w-full max-w-sm bg-slate-900 border border-white/10 rounded-3xl p-6 text-center shadow-2xl space-y-4">
+        <div className="min-h-screen bg-[#49393e] text-white flex flex-col items-center justify-center p-4 selection:bg-primary">
+          <div className="w-full max-w-sm bg-[#49393e] border border-white/10 rounded-3xl p-6 text-center shadow-2xl space-y-4">
             <div className="w-14 h-14 rounded-2xl bg-primary text-white font-black text-2xl flex items-center justify-center mx-auto shadow-lg shadow-primary/30">
               PN
             </div>
             <div>
               <h2 className="text-lg font-bold text-white">Terjadi Kendala Memuat Tampilan</h2>
-              <p className="text-xs text-slate-400 mt-1 leading-relaxed">
+              <p className="text-xs text-[#d1c2bb] mt-1 leading-relaxed">
                 Sistem mengalami kendala sementara saat merender tampilan aplikasi.
               </p>
             </div>
             {this.state.error?.message && (
-              <div className="p-2.5 rounded-xl bg-white/5 border border-white/10 text-slate-300 text-[11px] font-mono text-left break-words max-h-28 overflow-y-auto">
+              <div className="p-2.5 rounded-xl bg-white/5 border border-white/10 text-[#e4d8ce] text-[11px] font-mono text-left break-words max-h-28 overflow-y-auto">
                 {this.state.error.message}
               </div>
             )}

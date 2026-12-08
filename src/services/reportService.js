@@ -157,8 +157,24 @@ export function generatePrintableReportHTML({
   ) + `, ${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')} WIB`;
 
   // Transaction table rows - clear, clean, and legible without technical UUID clutter
+  const monthKey = tx => (tx.transaction_date || tx.date || '').slice(0, 7);
+  const monthlyTotals = new Map();
+  sortedTransactions.forEach(tx => {
+    const key = monthKey(tx);
+    const totals = monthlyTotals.get(key) || { income: 0, expense: 0, count: 0 };
+    totals[tx.type === 'income' ? 'income' : 'expense'] += Number(tx.amount) || 0;
+    totals.count += 1;
+    monthlyTotals.set(key, totals);
+  });
   const transactionRows = sortedTransactions.length > 0
     ? sortedTransactions.map((tx, idx) => {
+        const key = monthKey(tx);
+        const startsMonth = idx === 0 || monthKey(sortedTransactions[idx - 1]) !== key;
+        const endsMonth = idx === sortedTransactions.length - 1 || monthKey(sortedTransactions[idx + 1]) !== key;
+        const monthName = /^\d{4}-(0[1-9]|1[0-2])$/.test(key)
+          ? new Date(Number(key.slice(0, 4)), Number(key.slice(5)) - 1, 1).toLocaleDateString('id-ID', { month: 'long', year: 'numeric' })
+          : 'Tanggal tidak tersedia';
+        const totals = monthlyTotals.get(key);
         const isIncome = tx.type === 'income';
         const dateStr = formatIndonesianDate(tx.transaction_date || tx.date, false);
         const desc = tx.description || tx.notes || tx.title || (isIncome ? 'Pemasukan' : 'Pengeluaran');
@@ -170,6 +186,7 @@ export function generatePrintableReportHTML({
         const badgeLabel = isIncome ? 'Masuk' : 'Keluar';
 
         return `
+          ${startsMonth ? `<tr class="month-heading"><td colspan="7"><strong>${escapeHtml(monthName)}</strong><span>${totals.count} transaksi</span></td></tr>` : ''}
           <tr>
             <td style="text-align: center; color: #64748b; font-weight: 600;">${idx + 1}</td>
             <td style="white-space: nowrap; font-weight: 500;">${escapeHtml(dateStr)}</td>
@@ -183,6 +200,14 @@ export function generatePrintableReportHTML({
             </td>
             <td style="text-align: right;" class="${amountClass}">${amountDisplay}</td>
           </tr>
+          ${endsMonth ? `<tr class="month-subtotal"><td colspan="7">
+            <strong>Subtotal ${escapeHtml(monthName)}</strong>
+            <div class="month-summary">
+              <span>Kas masuk: <b class="val-income">${formatIDR(totals.income)}</b></span>
+              <span>Kas keluar: <b class="val-expense">${formatIDR(totals.expense)}</b></span>
+              <span>Saldo bersih: <b>${formatIDR(totals.income - totals.expense)}</b></span>
+            </div>
+          </td></tr>` : ''}
         `;
       }).join('')
     : `
@@ -381,6 +406,28 @@ export function generatePrintableReportHTML({
       margin-bottom: 16px;
       font-size: 12px;
     }
+    .tx-table thead { display: table-header-group; }
+    .tx-table tfoot { display: table-row-group; }
+    .tx-table tr { break-inside: avoid; }
+    .tx-table .month-heading { break-after: avoid; page-break-after: avoid; }
+    .tx-table .month-heading td {
+      padding: 14px 10px 10px;
+      background: #f3e9de;
+      color: #594249;
+      border-top: 2px solid #594249;
+      border-bottom: 1px solid #d6c8bb;
+      font-size: 14px;
+    }
+    .month-heading span { float: right; font-size: 11px; font-weight: 500; }
+    .tx-table .month-subtotal { break-before: avoid; page-break-before: avoid; }
+    .tx-table .month-subtotal td {
+      padding: 12px 10px 18px;
+      background: #fcfaf7;
+      color: #594249;
+      border-bottom: 8px solid white;
+      font-size: 11px;
+    }
+    .month-summary { display: flex; justify-content: space-between; gap: 12px; margin-top: 7px; }
     .tx-table th {
       background: #f1f5f9;
       color: #334155;

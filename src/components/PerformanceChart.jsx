@@ -1,7 +1,7 @@
 import React from "react";
 import { formatIDR } from "../utils/currencyFormatter";
 
-export default function PerformanceChart({ financials, periodLabel = "Bulan Ini" }) {
+export default function PerformanceChart({ financials, periodLabel = "Bulan Ini", mode = "weekly", periods }) {
   const {
     weeklyAverage = 0,
     netSurplus = 0,
@@ -14,16 +14,8 @@ export default function PerformanceChart({ financials, periodLabel = "Bulan Ini"
   } = financials || {};
 
   // Find max value across weeks to normalize heights dynamically
-  const allValues = [
-    weeklyData?.M1?.income || 0,
-    weeklyData?.M1?.expense || 0,
-    weeklyData?.M2?.income || 0,
-    weeklyData?.M2?.expense || 0,
-    weeklyData?.M3?.income || 0,
-    weeklyData?.M3?.expense || 0,
-    weeklyData?.M4?.income || 0,
-    weeklyData?.M4?.expense || 0,
-  ];
+  const chartPeriods = periods || ["M1", "M2", "M3", "M4"].map(key => ({ key, label: key }));
+  const allValues = chartPeriods.flatMap(({ key }) => [weeklyData[key]?.income || 0, weeklyData[key]?.expense || 0]);
   const maxValue = Math.max(...allValues, 1000000); // at least 1M ceiling
 
   const calcHeight = (val) => {
@@ -32,36 +24,10 @@ export default function PerformanceChart({ financials, periodLabel = "Bulan Ini"
     return `${pct}%`;
   };
 
-  const weeks = [
-    {
-      label: "M1",
-      income: weeklyData?.M1?.income || 0,
-      expense: weeklyData?.M1?.expense || 0,
-      inHeight: calcHeight(weeklyData?.M1?.income),
-      outHeight: calcHeight(weeklyData?.M1?.expense),
-    },
-    {
-      label: "M2",
-      income: weeklyData?.M2?.income || 0,
-      expense: weeklyData?.M2?.expense || 0,
-      inHeight: calcHeight(weeklyData?.M2?.income),
-      outHeight: calcHeight(weeklyData?.M2?.expense),
-    },
-    {
-      label: "M3",
-      income: weeklyData?.M3?.income || 0,
-      expense: weeklyData?.M3?.expense || 0,
-      inHeight: calcHeight(weeklyData?.M3?.income),
-      outHeight: calcHeight(weeklyData?.M3?.expense),
-    },
-    {
-      label: "M4",
-      income: weeklyData?.M4?.income || 0,
-      expense: weeklyData?.M4?.expense || 0,
-      inHeight: calcHeight(weeklyData?.M4?.income),
-      outHeight: calcHeight(weeklyData?.M4?.expense),
-    },
-  ];
+  const weeks = chartPeriods.map(({ key, label, dates }) => ({
+    label, dates, income: weeklyData[key]?.income || 0, expense: weeklyData[key]?.expense || 0,
+    inHeight: calcHeight(weeklyData[key]?.income), outHeight: calcHeight(weeklyData[key]?.expense),
+  }));
 
   return (
     <div className="lg:col-span-2 bg-surface-container-lowest border border-surface-variant/40 rounded-2xl p-3.5 sm:p-4 md:p-6 shadow-sm">
@@ -77,11 +43,11 @@ export default function PerformanceChart({ financials, periodLabel = "Bulan Ini"
         {/* Chart Legend */}
         <div className="flex items-center gap-3">
           <div className="flex items-center gap-1.5">
-            <span className="w-3 h-3 rounded-sm bg-tertiary"></span>
+            <span style={{ backgroundColor: "#16a34a" }} className="w-3 h-3 rounded-sm "></span>
             <span className="text-label-sm font-label-sm text-secondary">Pemasukan</span>
           </div>
           <div className="flex items-center gap-1.5">
-            <span className="w-3 h-3 rounded-sm bg-primary"></span>
+            <span style={{ backgroundColor: "#ba1a1a" }} className="w-3 h-3 rounded-sm "></span>
             <span className="text-label-sm font-label-sm text-secondary">Pengeluaran</span>
           </div>
         </div>
@@ -97,27 +63,28 @@ export default function PerformanceChart({ financials, periodLabel = "Bulan Ini"
             <div className="w-full flex items-end justify-center gap-1.5 h-36">
               {/* Green Income Bar */}
               <div
-                className="w-4 sm:w-6 bg-tertiary rounded-t-md hover:opacity-90 transition-all duration-300 relative group/in"
-                style={{ height: w.inHeight }}
+                className="w-4 sm:w-6 rounded-t-md hover:opacity-90 transition-all duration-300 relative group/in"
+                style={{ height: w.inHeight, backgroundColor: "#16a34a" }}
                 title={`${w.label} In: ${formatIDR(w.income)}`}
               >
-                <div className="absolute -top-7 left-1/2 -translate-x-1/2 hidden group-hover/in:flex bg-inverse-surface text-inverse-on-surface text-[10px] px-1.5 py-0.5 rounded shadow whitespace-nowrap z-10 pointer-events-none">
+                <div className="absolute -top-7 left-1/2 -translate-x-1/2 hidden group-hover/in:flex bg-[#594249] text-inverse-on-surface text-[10px] px-1.5 py-0.5 rounded shadow whitespace-nowrap z-10 pointer-events-none">
                   {formatIDR(w.income)}
                 </div>
               </div>
               {/* Red Expense Bar */}
               <div
-                className="w-4 sm:w-6 bg-primary rounded-t-md hover:opacity-90 transition-all duration-300 relative group/out"
-                style={{ height: w.outHeight }}
+                className="w-4 sm:w-6 rounded-t-md hover:opacity-90 transition-all duration-300 relative group/out"
+                style={{ height: w.outHeight, backgroundColor: "#ba1a1a" }}
                 title={`${w.label} Out: ${formatIDR(w.expense)}`}
               >
-                <div className="absolute -top-7 left-1/2 -translate-x-1/2 hidden group-hover/out:flex bg-inverse-surface text-inverse-on-surface text-[10px] px-1.5 py-0.5 rounded shadow whitespace-nowrap z-10 pointer-events-none">
+                <div className="absolute -top-7 left-1/2 -translate-x-1/2 hidden group-hover/out:flex bg-[#594249] text-inverse-on-surface text-[10px] px-1.5 py-0.5 rounded shadow whitespace-nowrap z-10 pointer-events-none">
                   {formatIDR(w.expense)}
                 </div>
               </div>
             </div>
             <span className="text-label-sm font-label-sm text-secondary group-hover:text-on-surface font-medium transition-colors">
               {w.label}
+              {mode === "monthly" && <span className="block text-[10px] text-center">{w.dates}</span>}
             </span>
           </div>
         ))}
@@ -125,10 +92,10 @@ export default function PerformanceChart({ financials, periodLabel = "Bulan Ini"
 
       <div className="flex items-center justify-between pt-3 text-body-sm font-body-sm text-secondary flex-wrap gap-2">
         <span>
-          Rata-rata Mingguan:{" "}
+          Rata-rata {mode === "monthly" ? "Bulanan" : "Mingguan"}:{" "}
           <strong className="text-on-surface">{formatIDR(weeklyAverage)}</strong>
         </span>
-        <span className="text-tertiary font-semibold flex items-center gap-1">
+        <span style={{ color: "#16a34a" }} className=" font-semibold flex items-center gap-1">
           <span className="material-symbols-outlined text-sm">verified</span> Net Surplus{" "}
           {netSurplus >= 0 ? `+${netSurplus}%` : `${netSurplus}%`}
         </span>

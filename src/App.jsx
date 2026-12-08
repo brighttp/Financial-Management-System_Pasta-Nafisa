@@ -35,6 +35,7 @@ import {
   calculatePeriodComparison,
 } from "./utils/financialCalculations";
 import * as transactionService from "./services/transactionService";
+import { getChartMonths, calculateMonthlyChart } from "./utils/chartPeriods";
 
 function DashboardApp() {
   const {
@@ -183,6 +184,37 @@ function DashboardApp() {
   // Dedicated monthly financials for the weekly performance chart (M1 - M4)
   // Ensures consistent weekly trend data across the entire month even when dashboard filter is set to "Hari Ini" or "Minggu Ini"
   const [monthlyFinancials, setMonthlyFinancials] = useState(null);
+  const [chartMode, setChartMode] = useState("weekly");
+  const chartMonths = useMemo(() => getChartMonths(), []);
+  const [fourMonthFinancials, setFourMonthFinancials] = useState(null);
+  const [chartError, setChartError] = useState(null);
+  useEffect(() => {
+    let cancelled = false;
+    setFourMonthFinancials(null);
+    setChartError(null);
+    if (chartMode !== "monthly" || !business?.id) return;
+    async function load() {
+      try {
+        const rows = [];
+        let offset = 0;
+        while (true) {
+          const result = await transactionService.getTransactions({
+            businessId: business.id, outletId: selectedOutlet,
+            startDate: chartMonths[0].key + "-01",
+            endDate: getMonthRangeYMD().endDate, limit: 500, offset,
+          });
+          rows.push(...result.transactions);
+          offset += result.transactions.length;
+          if (!result.transactions.length || offset >= result.totalCount) break;
+        }
+        if (!cancelled) setFourMonthFinancials(calculateMonthlyChart(rows, chartMonths));
+      } catch (error) {
+        if (!cancelled) setChartError(error.message || "Gagal memuat grafik.");
+      }
+    }
+    load();
+    return () => { cancelled = true; };
+  }, [chartMode, chartMonths, business?.id, selectedOutlet, financials]);
 
   const fetchMonthlyPerformanceData = useCallback(async () => {
     if (!business?.id) {
@@ -332,18 +364,37 @@ function DashboardApp() {
             <MonthlySalesTarget key={business?.id} revision={salesTargetRevision}
               startDate={effectiveStartDate} endDate={effectiveEndDate} />
 
+            <div className="mb-6">
+              <ExpenseBreakdown financials={financials} />
+            </div>
+
+            <div role="group" aria-label="Periode kedua grafik" className="flex flex-wrap items-center gap-2 mb-4">
+              <span className="text-sm font-semibold text-on-surface">Periode kedua grafik</span>
+              {[["weekly", "Per minggu"], ["monthly", "4 bulan terakhir"]].map(([value, label]) => (
+                <button key={value} type="button" aria-pressed={chartMode === value}
+                  onClick={() => setChartMode(value)}
+                  className={"rounded-lg px-3 py-2 text-xs font-semibold " + (chartMode === value ? "bg-primary text-white" : "bg-surface-container text-secondary")}>
+                  {label}
+                </button>
+              ))}
+            </div>
+            {chartMode === "monthly" && !fourMonthFinancials && <p role={chartError ? "alert" : "status"} className="text-sm text-secondary mb-3">{chartError || "Memuat grafik..."}</p>}
             <WeeklyLineChart
-              financials={monthlyFinancials || financials}
-              periodLabel={monthlyPeriodLabel}
+              key={chartMode}
+              mode={chartMode}
+              periods={chartMode === "monthly" ? chartMonths : undefined}
+              financials={chartMode === "monthly" ? fourMonthFinancials : monthlyFinancials || financials}
+              periodLabel={chartMode === "monthly" ? "4 bulan terakhir, termasuk bulan ini" : monthlyPeriodLabel}
             />
 
-            {/* Performance Bar Chart & Expense Breakdown (Bento Grid) */}
-            <section className="grid grid-cols-1 lg:grid-cols-3 gap-4 mb-6">
+            {/* Performance Bar Chart */}
+            <section className="mb-6">
               <PerformanceChart
-                financials={monthlyFinancials || financials}
-                periodLabel={monthlyPeriodLabel}
+                mode={chartMode}
+                periods={chartMode === "monthly" ? chartMonths : undefined}
+                financials={chartMode === "monthly" ? fourMonthFinancials : monthlyFinancials || financials}
+                periodLabel={chartMode === "monthly" ? "4 bulan terakhir, termasuk bulan ini" : monthlyPeriodLabel}
               />
-              <ExpenseBreakdown financials={financials} />
             </section>
 
             {/* Recent Transactions Ledger */}

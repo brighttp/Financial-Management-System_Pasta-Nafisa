@@ -193,13 +193,13 @@ export default function DateRangeModal({
 
     if (isStart && isEnd) {
       cellClass += "";
-      innerClass += "bg-[#0a2540] text-white font-bold shadow-sm";
+      innerClass += "bg-[#594249] text-white font-bold shadow-sm";
     } else if (isStart) {
       cellClass += "bg-blue-100/60 rounded-l-full";
-      innerClass += "bg-[#0a2540] text-white font-bold shadow-sm";
+      innerClass += "bg-[#594249] text-white font-bold shadow-sm";
     } else if (isEnd) {
       cellClass += "bg-blue-100/60 rounded-r-full";
-      innerClass += "bg-[#0a2540] text-white font-bold shadow-sm";
+      innerClass += "bg-[#594249] text-white font-bold shadow-sm";
     } else if (isInRange) {
       cellClass += "bg-blue-100/60 text-[#0a2540]";
       innerClass += "text-[#0a2540] font-semibold";
@@ -232,7 +232,7 @@ export default function DateRangeModal({
   };
 
   return (
-    <div className="fixed inset-0 z-50 overflow-y-auto bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-3 sm:p-4 animate-in fade-in duration-200">
+    <div className="fixed inset-0 z-50 overflow-y-auto bg-[#49393e]/60 backdrop-blur-xs flex items-center justify-center p-3 sm:p-4 animate-in fade-in duration-200">
       {/* Date Range Picker Card Container */}
       <div
         className="relative w-full max-w-2xl bg-white rounded-3xl shadow-2xl border border-slate-200/80 p-4 sm:p-6 overflow-hidden flex flex-col space-y-4 animate-in zoom-in-95 duration-200"
@@ -411,7 +411,7 @@ export default function DateRangeModal({
               disabled={!startDate}
               className={`px-5 py-2 rounded-xl text-xs sm:text-sm font-semibold text-white shadow-sm transition-all cursor-pointer ${
                 startDate
-                  ? "bg-[#0a2540] hover:bg-[#071c33] active:scale-95"
+                  ? "bg-[#594249] hover:bg-[#49393e] active:scale-95"
                   : "bg-slate-300 cursor-not-allowed"
               }`}
             >

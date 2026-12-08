@@ -19,7 +19,7 @@ export default function Toast({ toast, onClose }) {
   return createPortal(
     <div className="fixed top-4 sm:top-5 left-1/2 -translate-x-1/2 z-[10000] pointer-events-auto max-w-[92vw] sm:max-w-md animate-in slide-in-from-top-4 fade-in duration-200">
       <div
-        className={`bg-slate-900/95 text-white rounded-full shadow-2xl backdrop-blur-md px-3.5 py-2 flex items-center gap-2.5 ring-1 ${
+        className={`bg-[#49393e]/95 text-white rounded-full shadow-2xl backdrop-blur-md px-3.5 py-2 flex items-center gap-2.5 ring-1 ${
           isRed
             ? "border border-rose-500/40 ring-rose-500/25 shadow-rose-950/50"
             : "border border-emerald-500/35 ring-emerald-500/25 shadow-emerald-950/50"
@@ -60,7 +60,7 @@ export default function Toast({ toast, onClose }) {
         {/* Close Button */}
         <button
           onClick={onClose}
-          className="w-5 h-5 rounded-full flex items-center justify-center text-slate-400 hover:text-white hover:bg-white/10 transition-colors cursor-pointer shrink-0 ml-0.5"
+          className="w-5 h-5 rounded-full flex items-center justify-center text-[#d1c2bb] hover:text-white hover:bg-white/10 transition-colors cursor-pointer shrink-0 ml-0.5"
           aria-label="Tutup notifikasi"
         >
           <span className="material-symbols-outlined text-[14px]">close</span>

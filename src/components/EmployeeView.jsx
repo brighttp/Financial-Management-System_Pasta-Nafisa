@@ -1,3 +1,4 @@
+import GlossaryModal from './GlossaryModal';
 import React, { useRef, useState } from 'react';
 import { useAuth } from '../hooks/useAuth';
 import { useBusiness } from '../hooks/useBusiness';
@@ -11,6 +12,7 @@ export default function EmployeeView() {
   const { business, role, outlets, categories, showToast } = useBusiness();
   const [isOpen, setIsOpen] = useState(false);
   const [confirmLogout, setConfirmLogout] = useState(false);
+  const [showGlossary, setShowGlossary] = useState(false);
   const [savedAt, setSavedAt] = useState(null);
   const [historyRevision, setHistoryRevision] = useState(0);
   const saving = useRef(false);
@@ -47,12 +49,12 @@ export default function EmployeeView() {
         </header>
 
         <section className="overflow-hidden rounded-2xl border border-surface-variant/60 bg-surface-container-lowest shadow-sm" aria-labelledby="employee-title">
-          <div className="relative overflow-hidden bg-gradient-to-br from-slate-900 via-[#161b26] to-slate-900 px-5 py-6 sm:px-6 text-white">
+          <div className="relative overflow-hidden bg-gradient-to-br from-[#594249] via-[#49393e] to-[#3f3737] px-5 py-6 sm:px-6 text-white">
             <div className="absolute -top-14 -right-12 w-44 h-44 bg-rose-500/15 rounded-full blur-3xl pointer-events-none" />
             <div className="relative">
               <span className="material-symbols-outlined text-2xl text-rose-300 mb-4" aria-hidden="true">edit_note</span>
               <h1 id="employee-title" className="text-xl font-bold tracking-tight">Pencatatan transaksi</h1>
-              <p className="text-sm text-slate-300 leading-relaxed mt-2">Catat pemasukan atau pengeluaran gerai.</p>
+              <p className="text-sm text-[#e4d8ce] leading-relaxed mt-2">Catat pemasukan atau pengeluaran gerai.</p>
             </div>
           </div>
           <div className="p-5 sm:p-6">
@@ -68,12 +70,14 @@ export default function EmployeeView() {
         </section>
 
         <EmployeeHistory businessId={business.id} userId={user.id} revision={historyRevision} />
+<button type="button" onClick={() => {  setShowGlossary(true); }} className="w-full text-left px-3 py-3 rounded-xl text-xs font-semibold mt-4 text-[#594249] border border-surface-variant bg-surface-container-lowest flex items-center gap-2"><span className="material-symbols-outlined text-[18px]" aria-hidden="true">menu_book</span>Glosarium Istilah &amp; Rumus</button>
 
         <div className="flex items-center justify-center gap-2 mt-5 px-2 text-xs text-secondary min-w-0">
           <span className="material-symbols-outlined text-base shrink-0" aria-hidden="true">account_circle</span>
           <span className="truncate" title={user.email}>{user.email}</span>
         </div>
       </main>
+      {showGlossary && <GlossaryModal onClose={() => setShowGlossary(false)} />}
       <TransactionModal isOpen={isOpen} onClose={() => setIsOpen(false)} onSave={handleSave} />
       <ConfirmModal isOpen={confirmLogout} title="Keluar dari akun?" message="Pastikan transaksi kamu sudah tersimpan sebelum keluar." confirmText="Ya, Keluar" cancelText="Batal" type="warning" onConfirm={logout} onCancel={() => setConfirmLogout(false)} />
     </div>

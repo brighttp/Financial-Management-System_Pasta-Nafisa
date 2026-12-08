@@ -39,7 +39,7 @@ export default function Sidebar({ activeTab, onTabChange, onOpenTransactionModal
   };
 
   return (
-    <aside className="hidden md:flex flex-col justify-between h-screen sticky top-0 bg-inverse-surface w-72 p-space-lg shadow-xl shrink-0 z-40">
+    <aside className="hidden md:flex flex-col justify-between h-screen sticky top-0 bg-[#594249] w-72 p-space-lg shadow-xl shrink-0 z-40">
       <div>
         {/* Profile / Header layout */}
         <div className="flex items-center space-x-3 mb-8 pb-4 border-b border-surface-variant/10">

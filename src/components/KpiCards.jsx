@@ -88,7 +88,7 @@ export default function KpiCards({
             </div>
           </div>
           <div className={`text-[19px] sm:text-numeric-stat-mobile font-numeric-stat-mobile tracking-tight mb-1.5 sm:mb-2 font-bold ${
-            netProfit >= 0 ? "text-primary" : "text-primary font-extrabold"
+            netProfit >= 0 ? "text-tertiary" : "text-error font-extrabold"
           }`}>
             {formatIDR(netProfit)}
           </div>

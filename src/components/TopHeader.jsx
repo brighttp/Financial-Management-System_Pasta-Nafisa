@@ -1,3 +1,4 @@
+import GlossaryModal from './GlossaryModal';
 import React, { useState, useRef, useEffect } from "react";
 import { useBusiness } from "../hooks/useBusiness";
 import { useAuth } from "../hooks/useAuth";
@@ -16,6 +17,7 @@ export default function TopHeader({
   const [showOutletDropdown, setShowOutletDropdown] = useState(false);
   const [showUserDropdown, setShowUserDropdown] = useState(false);
   const [showLogoutConfirm, setShowLogoutConfirm] = useState(false);
+  const [showGlossary, setShowGlossary] = useState(false);
 
   const userDropdownRef = useRef(null);
   const outletDropdownRef = useRef(null);
@@ -88,18 +90,18 @@ export default function TopHeader({
   };
 
   return (
-    <header className="relative rounded-2xl bg-gradient-to-br from-slate-900 via-[#161b26] to-slate-900 border border-white/10 shadow-xl shadow-slate-950/25 mb-4 sm:mb-6 text-white transition-all">
+    <header className="relative rounded-2xl bg-gradient-to-br from-[#594249] via-[#49393e] to-[#3f3737] border border-white/10 shadow-[0_12px_32px_-18px_rgba(73,48,39,0.4)] mb-4 sm:mb-6 text-white transition-all">
       {/* Ambient Decorative Glow Lights (Isolated with overflow-hidden so they don't clip dropdowns) */}
       <div className="absolute inset-0 overflow-hidden rounded-2xl pointer-events-none">
         <div className="absolute -top-12 -right-12 w-48 h-48 bg-primary/20 rounded-full blur-3xl"></div>
-        <div className="absolute -bottom-10 -left-10 w-36 h-36 bg-emerald-500/15 rounded-full blur-2xl"></div>
+        <div className="absolute -bottom-10 -left-10 w-36 h-36 bg-tertiary-fixed/10 rounded-full blur-2xl"></div>
       </div>
 
       {/* Top Bar with Logo, Outlet Badge, & Profile (Higher z-index so dropdowns float over Sub-Bar) */}
       <div className="relative z-30 flex justify-between items-center w-full px-3.5 sm:px-5 py-3 sm:py-3.5">
         <div className="flex items-center gap-3 min-w-0">
           {/* Crimson Glossy PN Logo */}
-          <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-primary via-rose-600 to-rose-500 text-white flex items-center justify-center font-black text-base shadow-lg shadow-primary/30 ring-1 ring-white/25 select-none shrink-0 tracking-wider">
+          <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-primary via-primary-container to-primary-container text-white flex items-center justify-center font-black text-base shadow-lg shadow-primary/15 ring-1 ring-white/25 select-none shrink-0 tracking-wider">
             PN
           </div>
 
@@ -114,12 +116,12 @@ export default function TopHeader({
                 <button
                   type="button"
                   onClick={() => setShowOutletDropdown(!showOutletDropdown)}
-                  className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] sm:text-xs font-semibold bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-400 border border-emerald-500/30 transition-all cursor-pointer shrink-0 shadow-2xs active:scale-95"
+                  className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] sm:text-xs font-semibold bg-tertiary-fixed/10 hover:bg-tertiary-fixed/20 text-tertiary-fixed border border-tertiary-fixed/20 transition-all cursor-pointer shrink-0 shadow-2xs active:scale-95"
                   title="Klik untuk ganti filter outlet"
                 >
                   <span className="relative flex h-2 w-2">
-                    <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-                    <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+                    <span className="absolute inline-flex h-full w-full rounded-full bg-tertiary-fixed-dim opacity-75"></span>
+                    <span className="relative inline-flex rounded-full h-2 w-2 bg-tertiary-fixed-dim"></span>
                   </span>
                   <span className="truncate max-w-[130px] sm:max-w-none">
                     {getSelectedOutletLabel()}
@@ -130,8 +132,8 @@ export default function TopHeader({
                 </button>
 
                 {showOutletDropdown && (
-                  <div className="absolute left-0 top-8 w-60 bg-slate-900/95 text-white border border-white/15 backdrop-blur-xl rounded-2xl shadow-2xl p-2 z-50 animate-in fade-in zoom-in-95 duration-150 ring-1 ring-black/40">
-                    <div className="px-2.5 py-1 text-[10px] font-bold text-slate-400 uppercase tracking-wider border-b border-white/10 mb-1">
+                  <div className="absolute left-0 top-8 w-60 bg-[#49393e]/95 text-white border border-white/15 backdrop-blur-xl rounded-2xl shadow-2xl p-2 z-50 animate-in fade-in zoom-in-95 duration-150 ring-1 ring-black/40">
+                    <div className="px-2.5 py-1 text-[10px] font-bold text-[#d1c2bb] uppercase tracking-wider border-b border-white/10 mb-1">
                       Pilih Filter Outlet
                     </div>
                     <button
@@ -143,7 +145,7 @@ export default function TopHeader({
                       className={`w-full text-left px-2.5 py-2 rounded-xl text-xs font-semibold flex items-center justify-between cursor-pointer transition-colors ${
                         selectedOutlet === "all"
                           ? "bg-primary text-white shadow-xs font-bold"
-                          : "text-slate-200 hover:text-white hover:bg-white/10"
+                          : "text-[#eee4db] hover:text-white hover:bg-white/10"
                       }`}
                     >
                       <span>Semua Gerai (Konsolidasi)</span>
@@ -162,7 +164,7 @@ export default function TopHeader({
                         className={`w-full text-left px-2.5 py-2 rounded-xl text-xs font-semibold flex items-center justify-between cursor-pointer mt-0.5 transition-colors ${
                           selectedOutlet === outlet.id
                             ? "bg-primary text-white shadow-xs font-bold"
-                            : "text-slate-200 hover:text-white hover:bg-white/10"
+                            : "text-[#eee4db] hover:text-white hover:bg-white/10"
                         }`}
                       >
                         <span className="truncate">{outlet.name}</span>
@@ -176,8 +178,8 @@ export default function TopHeader({
               </div>
             </div>
 
-            <p className="text-[11px] sm:text-xs text-slate-400 font-medium tracking-wide mt-0.5">
-              Financial System • <span className="text-slate-300 font-semibold">{getRoleLabel()}</span>
+            <p className="text-[11px] sm:text-xs text-[#d1c2bb] font-medium tracking-wide mt-0.5">
+              Financial System • <span className="text-[#e4d8ce] font-semibold">{getRoleLabel()}</span>
             </p>
           </div>
         </div>
@@ -188,14 +190,14 @@ export default function TopHeader({
             <button
               type="button"
               onClick={() => setShowUserDropdown(!showUserDropdown)}
-              className="w-9 h-9 sm:w-10 sm:h-10 rounded-full ring-2 ring-white/20 hover:ring-primary/80 bg-gradient-to-tr from-slate-800 to-slate-700 text-white flex items-center justify-center font-bold text-xs sm:text-sm select-none cursor-pointer transition-all shadow-md active:scale-95"
+              className="w-9 h-9 sm:w-10 sm:h-10 rounded-full ring-2 ring-white/20 hover:ring-primary/80 bg-gradient-to-tr from-[#70575d] to-[#5b464c] text-white flex items-center justify-center font-bold text-xs sm:text-sm select-none cursor-pointer transition-all shadow-md active:scale-95"
               title={`${getUserDisplayName()} (${getRoleLabel()})`}
             >
               {getUserInitials()}
             </button>
 
             {showUserDropdown && (
-              <div className="absolute right-0 top-12 w-60 bg-slate-900/95 border border-white/15 backdrop-blur-xl rounded-2xl shadow-2xl p-2.5 z-50 text-white text-left animate-in fade-in zoom-in-95 duration-150 ring-1 ring-black/40">
+              <div className="absolute right-0 top-12 w-60 bg-[#49393e]/95 border border-white/15 backdrop-blur-xl rounded-2xl shadow-2xl p-2.5 z-50 text-white text-left animate-in fade-in zoom-in-95 duration-150 ring-1 ring-black/40">
                 <div className="px-2.5 py-2 border-b border-white/10 mb-1.5">
                   <p className="text-xs font-bold text-white truncate">
                     {getUserDisplayName()}
@@ -215,6 +217,7 @@ export default function TopHeader({
                   <span className="material-symbols-outlined text-[17px]">logout</span>
                   <span>Keluar Akun (Logout)</span>
                 </button>
+<button type="button" onClick={() => { setShowUserDropdown(false); setShowGlossary(true); }} className="w-full text-left px-3 py-3 rounded-xl text-xs font-semibold text-[#f3e9de] hover:bg-white/10 flex items-center gap-2"><span className="material-symbols-outlined text-[18px]" aria-hidden="true">menu_book</span>Glosarium Istilah &amp; Rumus</button>
               </div>
             )}
           </div>
@@ -235,8 +238,8 @@ export default function TopHeader({
                   onClick={() => onPeriodChange(p.id)}
                   className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-all whitespace-nowrap cursor-pointer text-center ${
                     isActive
-                      ? "bg-gradient-to-r from-primary to-rose-600 text-white shadow-md shadow-primary/30 ring-1 ring-white/20 font-bold"
-                      : "text-slate-300 hover:text-white hover:bg-white/10"
+                      ? "bg-[#f3e9de] text-[#594249] shadow-sm ring-1 ring-white/20 font-bold"
+                      : "text-[#e4d8ce] hover:text-white hover:bg-white/10"
                   }`}
                 >
                   {p.label}
@@ -256,8 +259,8 @@ export default function TopHeader({
             }}
             className={`w-full sm:w-auto flex items-center justify-between sm:justify-center gap-2 px-3.5 py-1.5 rounded-xl text-xs font-semibold transition-all cursor-pointer shrink-0 active:scale-95 border ${
               activePeriod === "custom"
-                ? "bg-gradient-to-r from-primary to-rose-600 text-white shadow-md shadow-primary/30 ring-1 ring-white/20 font-bold border-transparent"
-                : "bg-white/5 border-white/10 text-slate-300 hover:text-white hover:bg-white/10"
+                ? "bg-[#f3e9de] text-[#594249] shadow-sm ring-1 ring-white/20 font-bold border-transparent"
+                : "bg-white/5 border-white/10 text-[#e4d8ce] hover:text-white hover:bg-white/10"
             }`}
             title="Pilih Rentang Tanggal Kustom"
           >
@@ -276,13 +279,14 @@ export default function TopHeader({
         {/* Quick Action CTA Button */}
         <button
           onClick={onOpenTransactionModal}
-          className="w-full sm:w-auto flex items-center justify-center gap-2 px-4 py-2.5 bg-gradient-to-r from-primary via-rose-600 to-rose-500 hover:brightness-110 text-white rounded-xl text-xs sm:text-sm font-bold shadow-lg shadow-primary/30 active:scale-95 transition-all cursor-pointer shrink-0 ring-1 ring-white/20"
+          className="w-full sm:w-auto flex items-center justify-center gap-2 px-4 py-2.5 bg-gradient-to-r from-primary via-primary-container to-primary-container hover:brightness-110 text-white rounded-xl text-xs sm:text-sm font-bold shadow-lg shadow-primary/15 active:scale-95 transition-all cursor-pointer shrink-0 ring-1 ring-white/20"
         >
           <span className="material-symbols-outlined text-base">add</span>
           <span>Catat Transaksi</span>
         </button>
       </div>
 
+      {showGlossary && <GlossaryModal onClose={() => setShowGlossary(false)} />}
       {/* Logout Confirmation Modal */}
       <ConfirmModal
         isOpen={showLogoutConfirm}

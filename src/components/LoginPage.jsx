@@ -39,7 +39,7 @@ export default function LoginPage() {
 
       <div className="relative w-full max-w-md">
         {/* Brand Card Header with Official Pasta Nafisa Logo */}
-        <div className="relative overflow-hidden bg-gradient-to-br from-slate-900 via-[#181d29] to-slate-900 text-white rounded-t-3xl p-6 sm:p-7 shadow-xl border border-b-0 border-white/10 text-center">
+        <div className="relative overflow-hidden bg-gradient-to-br from-[#594249] via-[#49393e] to-[#3f3737] text-white rounded-t-3xl p-6 sm:p-7 shadow-xl border border-b-0 border-white/10 text-center">
           {/* Subtle warm ambient glows */}
           <div className="absolute -top-10 left-1/2 -translate-x-1/2 w-48 h-48 bg-amber-500/15 rounded-full blur-3xl pointer-events-none"></div>
           <div className="absolute -bottom-8 right-0 w-36 h-36 bg-primary/20 rounded-full blur-2xl pointer-events-none"></div>
@@ -61,7 +61,7 @@ export default function LoginPage() {
                 />
               </div>
             ) : (
-              <div className="relative w-20 h-20 sm:w-24 sm:h-24 rounded-2xl bg-gradient-to-tr from-primary via-rose-600 to-rose-500 text-white font-black text-3xl flex items-center justify-center shadow-xl shadow-primary/30 ring-2 ring-white/30">
+              <div className="relative w-20 h-20 sm:w-24 sm:h-24 rounded-2xl bg-gradient-to-tr from-primary via-primary-container to-primary-container text-white font-black text-3xl flex items-center justify-center shadow-xl shadow-primary/15 ring-2 ring-white/30">
                 PN
               </div>
             )}
@@ -70,11 +70,11 @@ export default function LoginPage() {
           <h1 className="text-xl sm:text-2xl font-black text-white tracking-tight leading-tight">
             Pasta Nafisa
           </h1>
-          <p className="text-xs sm:text-[13px] text-slate-300 font-medium mt-1">
+          <p className="text-xs sm:text-[13px] text-[#e4d8ce] font-medium mt-1">
             Financial Management System • Culinary UMKM
           </p>
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-semibold bg-emerald-500/15 text-emerald-400 mt-3 border border-emerald-500/30 shadow-xs">
-            <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-semibold bg-tertiary-fixed/10 text-tertiary-fixed mt-3 border border-tertiary-fixed/20 shadow-xs">
+            <span className="w-2 h-2 rounded-full bg-tertiary-fixed-dim"></span>
             <span>Gerai Sukapura &amp; GKU Telkom University</span>
           </div>
         </div>

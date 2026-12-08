@@ -21,3 +21,21 @@ export function targetProgress(actual, target) {
     remaining: Math.max(0, target - actual), surplus: Math.max(0, actual - target),
     reached: actual >= target };
 }
+
+export function jakartaToday(now = new Date()) {
+  const parts = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Jakarta', year: 'numeric', month: '2-digit', day: '2-digit' }).formatToParts(now);
+  const get = type => parts.find(part => part.type === type).value;
+  return `${get('year')}-${get('month')}-${get('day')}`;
+}
+
+export function dailyTargetPlan(period, target, dailyIncome, today = jakartaToday()) {
+  const { end } = monthlyDateRange(period);
+  if (period !== today.slice(0, 7)) return { status: period < today.slice(0, 7) ? 'past' : 'future' };
+  const daysRemaining = Number(end.slice(8)) - Number(today.slice(8)) + 1;
+  const beforeToday = Object.entries(dailyIncome).reduce((sum, [day, value]) => sum + (day.startsWith(period) && day < today ? value : 0), 0);
+  const todayIncome = dailyIncome[today] || 0;
+  const dailyGoal = Math.ceil(Math.max(0, target - beforeToday) / daysRemaining);
+  return { status: 'current', daysRemaining, beforeToday, todayIncome, dailyGoal,
+    neededToday: Math.max(0, dailyGoal - todayIncome),
+    behindPace: beforeToday + todayIncome < target * Number(today.slice(8)) / Number(end.slice(8)) };
+}

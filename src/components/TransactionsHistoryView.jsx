@@ -294,7 +294,7 @@ export default function TransactionsHistoryView({
   return (
     <div className="w-full space-y-3.5 sm:space-y-4 pb-16 animate-in fade-in duration-200">
       {/* 1. TOP APP BAR DENGAN FILTER WAKTU (IDENTIK DENGAN DASHBOARD) */}
-      <header className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-slate-900 via-[#161b26] to-slate-900 border border-white/10 shadow-xl shadow-slate-950/25 mb-4 text-white transition-all">
+      <header className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-[#594249] via-[#49393e] to-[#3f3737] border border-white/10 shadow-[0_12px_32px_-18px_rgba(73,48,39,0.4)] mb-4 text-white transition-all">
         {/* Ambient Decorative Glow Lights */}
         <div className="absolute -top-12 -right-12 w-48 h-48 bg-primary/20 rounded-full blur-3xl pointer-events-none"></div>
         <div className="absolute -bottom-10 -left-10 w-36 h-36 bg-emerald-500/15 rounded-full blur-2xl pointer-events-none"></div>
@@ -322,12 +322,12 @@ export default function TransactionsHistoryView({
                   Buku Kas
                 </span>
               </div>
-              <p className="text-[11px] sm:text-xs text-slate-400 font-medium flex items-center gap-1.5 truncate mt-0.5">
+              <p className="text-[11px] sm:text-xs text-[#d1c2bb] font-medium flex items-center gap-1.5 truncate mt-0.5">
                 <span className="relative flex h-2 w-2">
                   <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
                   <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
                 </span>
-                <span className="truncate text-slate-300 font-semibold">{getOutletName()}</span>
+                <span className="truncate text-[#e4d8ce] font-semibold">{getOutletName()}</span>
               </p>
             </div>
           </div>
@@ -357,8 +357,8 @@ export default function TransactionsHistoryView({
                     onClick={() => onPeriodChange?.(p.id)}
                     className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-all whitespace-nowrap cursor-pointer text-center ${
                       isActive
-                        ? "bg-gradient-to-r from-primary to-rose-600 text-white shadow-md shadow-primary/30 ring-1 ring-white/20 font-bold"
-                        : "text-slate-300 hover:text-white hover:bg-white/10"
+                        ? "bg-[#f3e9de] text-[#594249] shadow-sm ring-1 ring-white/20 font-bold"
+                        : "text-[#e4d8ce] hover:text-white hover:bg-white/10"
                     }`}
                   >
                     {p.label}
@@ -378,8 +378,8 @@ export default function TransactionsHistoryView({
               }}
               className={`w-full sm:w-auto flex items-center justify-between sm:justify-center gap-2 px-3.5 py-1.5 rounded-xl text-xs font-semibold transition-all cursor-pointer shrink-0 active:scale-95 border ${
                 activePeriod === "custom"
-                  ? "bg-gradient-to-r from-primary to-rose-600 text-white shadow-md shadow-primary/30 ring-1 ring-white/20 font-bold border-transparent"
-                  : "bg-white/5 border-white/10 text-slate-300 hover:text-white hover:bg-white/10"
+                  ? "bg-[#f3e9de] text-[#594249] shadow-sm ring-1 ring-white/20 font-bold border-transparent"
+                  : "bg-white/5 border-white/10 text-[#e4d8ce] hover:text-white hover:bg-white/10"
               }`}
               title="Pilih Rentang Tanggal Kustom"
             >
@@ -747,7 +747,7 @@ export default function TransactionsHistoryView({
                 onClick={() => handleFilterTypeChange("all")}
                 className={`py-2 px-1 rounded-xl text-xs font-semibold transition-all flex items-center justify-center gap-1.5 cursor-pointer ${
                   filterType === "all"
-                    ? "bg-inverse-surface text-inverse-on-surface shadow-sm"
+                    ? "bg-[#594249] text-inverse-on-surface shadow-sm"
                     : "bg-surface-container text-secondary hover:bg-surface-container-high"
                 }`}
               >

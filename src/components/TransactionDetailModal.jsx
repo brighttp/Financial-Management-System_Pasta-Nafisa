@@ -37,7 +37,7 @@ export default function TransactionDetailModal({
     <>
       {/* Main Detail Modal */}
       <div
-        className="fixed inset-0 z-[9990] overflow-y-auto bg-slate-950/75 backdrop-blur-xs flex items-center justify-center p-3 sm:p-4 animate-in fade-in duration-150"
+        className="fixed inset-0 z-[9990] overflow-y-auto bg-[#49393e]/75 backdrop-blur-xs flex items-center justify-center p-3 sm:p-4 animate-in fade-in duration-150"
         onClick={(e) => {
           if (e.target === e.currentTarget && onClose) onClose();
         }}
@@ -47,7 +47,7 @@ export default function TransactionDetailModal({
           onClick={(e) => e.stopPropagation()}
         >
           {/* Modal Header */}
-          <div className="px-5 py-4 bg-gradient-to-r from-slate-900 via-slate-800 to-slate-900 text-white flex items-center justify-between border-b border-white/10">
+          <div className="px-5 py-4 bg-gradient-to-r from-[#594249] via-[#49393e] to-[#3f3737] text-white flex items-center justify-between border-b border-white/10">
             <div className="flex items-center gap-2.5 min-w-0">
               <div
                 className={`w-9 h-9 rounded-xl flex items-center justify-center shrink-0 shadow-sm ${
@@ -64,14 +64,14 @@ export default function TransactionDetailModal({
                 <h3 className="text-base font-bold text-white tracking-tight truncate">
                   Rincian Transaksi
                 </h3>
-                <p className="text-[11px] text-slate-300 font-mono truncate">
+                <p className="text-[11px] text-[#e4d8ce] font-mono truncate">
                   ID: {transaction.id ? String(transaction.id).slice(0, 18) : "—"}
                 </p>
               </div>
             </div>
             <button
               onClick={onClose}
-              className="w-8 h-8 rounded-full flex items-center justify-center text-slate-400 hover:text-white hover:bg-white/10 transition-colors cursor-pointer shrink-0"
+              className="w-8 h-8 rounded-full flex items-center justify-center text-[#d1c2bb] hover:text-white hover:bg-white/10 transition-colors cursor-pointer shrink-0"
               aria-label="Tutup"
             >
               <span className="material-symbols-outlined text-lg">close</span>
@@ -151,7 +151,7 @@ export default function TransactionDetailModal({
               {receiptImg ? (
                 <div
                   onClick={() => setIsZoomOpen(true)}
-                  className="group relative border border-surface-variant/80 hover:border-primary/50 rounded-2xl overflow-hidden bg-slate-950/5 flex flex-col items-center justify-center p-2.5 transition-all cursor-pointer shadow-xs hover:shadow-md"
+                  className="group relative border border-surface-variant/80 hover:border-primary/50 rounded-2xl overflow-hidden bg-[#49393e]/5 flex flex-col items-center justify-center p-2.5 transition-all cursor-pointer shadow-xs hover:shadow-md"
                   title="Klik untuk memperbesar struk"
                 >
                   <img
@@ -160,7 +160,7 @@ export default function TransactionDetailModal({
                     className="max-h-56 sm:max-h-64 w-auto object-contain rounded-xl select-none transition-transform group-hover:scale-[1.02] duration-200"
                   />
                   {/* Floating Expand Pill */}
-                  <div className="absolute bottom-4 left-1/2 -translate-x-1/2 bg-slate-900/85 text-white text-[11px] font-semibold px-3 py-1.5 rounded-full backdrop-blur-md shadow-lg flex items-center gap-1.5 group-hover:bg-primary transition-colors pointer-events-none">
+                  <div className="absolute bottom-4 left-1/2 -translate-x-1/2 bg-[#49393e]/85 text-white text-[11px] font-semibold px-3 py-1.5 rounded-full backdrop-blur-md shadow-lg flex items-center gap-1.5 group-hover:bg-primary transition-colors pointer-events-none">
                     <span className="material-symbols-outlined text-sm">zoom_in</span>
                     <span>Ketuk untuk Memperbesar</span>
                   </div>
@@ -193,7 +193,7 @@ export default function TransactionDetailModal({
               <button
                 type="button"
                 onClick={onClose}
-                className="px-5 py-2.5 bg-inverse-surface text-inverse-on-surface hover:bg-slate-700 rounded-xl text-xs sm:text-sm font-bold transition-all ml-auto cursor-pointer active:scale-95 shadow-xs"
+                className="px-5 py-2.5 bg-[#594249] text-inverse-on-surface hover:bg-[#49393e] rounded-xl text-xs sm:text-sm font-bold transition-all ml-auto cursor-pointer active:scale-95 shadow-xs"
               >
                 Tutup Rincian
               </button>
@@ -205,7 +205,7 @@ export default function TransactionDetailModal({
       {/* Lightbox Fullscreen Modal */}
       {isZoomOpen && receiptImg && (
         <div
-          className="fixed inset-0 z-[10005] bg-black/90 backdrop-blur-md flex flex-col items-center justify-center p-3 animate-in fade-in duration-200"
+          className="fixed inset-0 z-[10005] bg-[#3f3737]/90 backdrop-blur-md flex flex-col items-center justify-center p-3 animate-in fade-in duration-200"
           onClick={() => setIsZoomOpen(false)}
         >
           {/* Top Bar for Lightbox */}

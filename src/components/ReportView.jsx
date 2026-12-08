@@ -1,6 +1,6 @@
 import React, { useState, useMemo } from "react";
 import { formatIDR } from "../utils/currencyFormatter";
-import { exportTransactionsToCSV, exportTransactionsToPDF } from "../services/reportService";
+import ExportReportModal from "./ExportReportModal";
 import { useBusiness } from "../hooks/useBusiness";
 import { useAuth } from "../hooks/useAuth";
 
@@ -53,36 +53,12 @@ export default function ReportView({
     return found ? found.name : "Gerai Utama Sukapura";
   };
 
-  // Export real CSV / Excel
-  const handleExportExcel = () => {
-    exportTransactionsToCSV(
-      transactions,
-      `Laporan_Keuangan_Pasta_Nafisa_${getOutletName().replace(/\s+/g, "_")}`
-    );
-  };
-
-  const handleExportPDF = () => {
-    exportTransactionsToPDF({
-      transactions,
-      financials: {
-        totalIncome,
-        totalExpense,
-        netProfit,
-        netCashFlow,
-        netMargin,
-        financialStatus,
-      },
-      businessName: business?.name || "Pasta Nafisa",
-      outletName: getOutletName(),
-      periodLabel: selectedPeriodLabel,
-      userEmail: user?.email || "Owner Pasta Nafisa",
-    });
-  };
+  const [exportFormat, setExportFormat] = useState(null);
 
   return (
     <div className="w-full">
       {/* TOP APP BAR */}
-      <header className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-slate-900 via-[#161b26] to-slate-900 border border-white/10 shadow-xl shadow-slate-950/25 mb-4 sm:mb-6 text-white w-full max-w-md mx-auto transition-all">
+      <header className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-[#594249] via-[#49393e] to-[#3f3737] border border-white/10 shadow-[0_12px_32px_-18px_rgba(73,48,39,0.4)] mb-4 sm:mb-6 text-white w-full max-w-md mx-auto transition-all">
         {/* Ambient Decorative Glow Lights */}
         <div className="absolute -top-12 -right-12 w-48 h-48 bg-primary/20 rounded-full blur-3xl pointer-events-none"></div>
         <div className="absolute -bottom-10 -left-10 w-36 h-36 bg-emerald-500/15 rounded-full blur-2xl pointer-events-none"></div>
@@ -112,7 +88,7 @@ export default function ReportView({
                   UMKM
                 </span>
               </div>
-              <span className="text-xs text-slate-400 font-medium truncate">
+              <span className="text-xs text-[#d1c2bb] font-medium truncate">
                 {getOutletName()}
               </span>
             </div>
@@ -147,7 +123,7 @@ export default function ReportView({
           {/* Export CTA Actions */}
           <div className="flex items-center gap-1.5 shrink-0">
             <button
-              onClick={handleExportPDF}
+              onClick={() => setExportFormat("PDF")}
               className="flex items-center gap-1 px-2.5 py-1.5 bg-surface-container-lowest border border-surface-variant/80 rounded-xl text-secondary hover:text-primary hover:border-primary transition-colors text-xs font-semibold shadow-xs active:scale-95 duration-150 cursor-pointer"
               type="button"
               title="Unduh / Cetak Laporan PDF"
@@ -156,7 +132,7 @@ export default function ReportView({
               <span>PDF</span>
             </button>
             <button
-              onClick={handleExportExcel}
+              onClick={() => setExportFormat("Excel")}
               className="flex items-center gap-1 px-2.5 py-1.5 bg-surface-container-lowest border border-surface-variant/80 rounded-xl text-secondary hover:text-tertiary hover:border-tertiary transition-colors text-xs font-semibold shadow-xs active:scale-95 duration-150 cursor-pointer"
               type="button"
               title="Unduh Spreadsheet Excel (.csv)"
@@ -333,7 +309,7 @@ export default function ReportView({
             </div>
 
             {/* 4. GRAND TOTAL HIGHLIGHT CARD */}
-            <div className="bg-inverse-surface text-inverse-on-surface rounded-xl p-4 shadow-md space-y-3">
+            <div className="bg-[#594249] text-inverse-on-surface rounded-xl p-4 shadow-md space-y-3">
               <div className="flex justify-between items-center">
                 <span className="text-label-sm font-label-sm text-secondary-fixed uppercase tracking-wider">
                   Hasil Akhir (Laba Operasional)
@@ -361,7 +337,7 @@ export default function ReportView({
                   </span>
                   <span>Tervalidasi Real-Time Supabase</span>
                 </div>
-                <span className="text-[11px] font-label-sm bg-inverse-surface border border-outline/30 px-1.5 py-0.5 rounded">
+                <span className="text-[11px] font-label-sm bg-[#594249] border border-outline/30 px-1.5 py-0.5 rounded">
                   Buku Kasir
                 </span>
               </div>
@@ -467,6 +443,7 @@ export default function ReportView({
           </div>
         )}
       </main>
+      {exportFormat && <ExportReportModal format={exportFormat} businessId={business?.id} businessName={business?.name || "Pasta Nafisa"} outletId={selectedOutlet} outletName={getOutletName()} userEmail={user?.email || "Owner Pasta Nafisa"} onClose={() => setExportFormat(null)} />}
     </div>
   );
 }

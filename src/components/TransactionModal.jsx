@@ -380,7 +380,7 @@ export default function TransactionModal({ isOpen, onClose, onSave }) {
     outlets.find((o) => o.id === (outletId || (outlets.length > 0 ? outlets[0].id : ""))) || outlets[0];
 
   return (
-    <div className="fixed inset-0 z-50 overflow-hidden bg-inverse-surface/65 backdrop-blur-[2px] flex justify-center items-end sm:items-center p-0 sm:p-4 animate-in fade-in duration-200">
+    <div className="fixed inset-0 z-50 overflow-hidden bg-[#594249]/65 backdrop-blur-[2px] flex justify-center items-end sm:items-center p-0 sm:p-4 animate-in fade-in duration-200">
       <div className="relative w-full max-w-md bg-surface-container-lowest rounded-t-[28px] sm:rounded-2xl shadow-2xl flex flex-col max-h-[88dvh] sm:max-h-[85vh] border-t border-surface-variant/50 overflow-hidden animate-in slide-in-from-bottom duration-300">
         {/* Mobile Drawer Drag Handle Bar */}
         <div className="w-full flex justify-center pt-2 pb-1 cursor-grab active:cursor-grabbing shrink-0 bg-surface-container-lowest">
@@ -1087,7 +1087,7 @@ export default function TransactionModal({ isOpen, onClose, onSave }) {
                   </div>
                 ) : (
                   <div className="relative border border-surface-variant/80 bg-surface-container-low rounded-xl p-2.5 flex items-center gap-3">
-                    <div className="w-12 h-12 rounded-lg overflow-hidden border border-surface-variant shrink-0 bg-black/5 flex items-center justify-center">
+                    <div className="w-12 h-12 rounded-lg overflow-hidden border border-surface-variant shrink-0 bg-[#3f3737]/5 flex items-center justify-center">
                       <img
                         src={receiptImage}
                         alt="Preview Struk"

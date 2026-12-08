@@ -7,7 +7,7 @@ export default function ExpenseBreakdown({ financials }) {
   // Palette colors for category progress bars
   const barColors = [
     "bg-primary",
-    "bg-inverse-surface",
+    "bg-[#594249]",
     "bg-outline",
     "bg-secondary",
     "bg-amber-600",

@@ -35,7 +35,7 @@ function createAreaPath(points, bottomY = 140) {
   return `${linePath} L ${lastX} ${bottomY} L ${firstX} ${bottomY} Z`;
 }
 
-export default function WeeklyLineChart({ financials, periodLabel = "Bulan Ini" }) {
+export default function WeeklyLineChart({ financials, periodLabel = "Bulan Ini", mode = "weekly", periods }) {
   const [activePointIndex, setActivePointIndex] = useState(null);
 
   const {
@@ -47,7 +47,7 @@ export default function WeeklyLineChart({ financials, periodLabel = "Bulan Ini" 
     },
   } = financials || {};
 
-  const weekKeys = [
+  const weekKeys = periods || [
     { key: "M1", label: "M1", dates: "1 - 7" },
     { key: "M2", label: "M2", dates: "8 - 14" },
     { key: "M3", label: "M3", dates: "15 - 21" },
@@ -122,25 +122,25 @@ export default function WeeklyLineChart({ financials, periodLabel = "Bulan Ini" 
         <div>
           <div className="flex items-center gap-2">
             <h3 className="text-sm sm:text-headline-sm font-headline-sm font-bold text-on-surface">
-              Tren Transaksi Mingguan
+              Tren Transaksi {mode === "monthly" ? "Bulanan" : "Mingguan"}
             </h3>
             <span className="bg-primary/10 text-primary border border-primary/20 px-2 py-0.5 rounded-full text-[10px] font-bold">
               Line Chart
             </span>
           </div>
           <p className="text-[11px] sm:text-body-sm font-body-sm text-secondary mt-0.5">
-            Pergerakan kas masuk &amp; keluar per minggu ({periodLabel})
+            Pergerakan kas masuk &amp; keluar per {mode === "monthly" ? "bulan" : "minggu"} ({periodLabel})
           </p>
         </div>
 
         {/* Legend */}
         <div className="flex items-center gap-3 self-start sm:self-auto">
           <div className="flex items-center gap-1.5">
-            <span className="w-3.5 h-1 rounded-full bg-tertiary"></span>
+            <span style={{ backgroundColor: "#16a34a" }} className="w-3.5 h-1 rounded-full "></span>
             <span className="text-xs font-semibold text-secondary">Pemasukan</span>
           </div>
           <div className="flex items-center gap-1.5">
-            <span className="w-3.5 h-1 rounded-full bg-primary"></span>
+            <span style={{ backgroundColor: "#ba1a1a" }} className="w-3.5 h-1 rounded-full "></span>
             <span className="text-xs font-semibold text-secondary">Pengeluaran</span>
           </div>
         </div>
@@ -151,7 +151,7 @@ export default function WeeklyLineChart({ financials, periodLabel = "Bulan Ini" 
         {/* Floating Tooltip when hovering/tapping a point */}
         {activePointIndex !== null && activeWeek && (
           <div
-            className="absolute top-1 z-20 bg-inverse-surface/95 backdrop-blur-xs text-inverse-on-surface text-[10px] sm:text-xs px-2.5 py-1 rounded-lg shadow-md flex items-center gap-2 pointer-events-none animate-in fade-in duration-150 whitespace-nowrap"
+            className="absolute top-1 z-20 bg-[#594249]/95 backdrop-blur-xs text-inverse-on-surface text-[10px] sm:text-xs px-2.5 py-1 rounded-lg shadow-md flex items-center gap-2 pointer-events-none animate-in fade-in duration-150 whitespace-nowrap"
             style={{
               left: `${Math.max(20, Math.min(80, (xCoords[activePointIndex] / svgWidth) * 100))}%`,
               transform: "translateX(-50%)",
@@ -170,13 +170,13 @@ export default function WeeklyLineChart({ financials, periodLabel = "Bulan Ini" 
           <defs>
             {/* Green Gradient (Pemasukan) */}
             <linearGradient id="lineIncomeGrad" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stopColor="#16a34a" stopOpacity="0.28" />
+              <stop offset="0%" stopColor="#16a34a" stopOpacity="0.18" />
               <stop offset="100%" stopColor="#16a34a" stopOpacity="0.0" />
             </linearGradient>
 
             {/* Red Gradient (Pengeluaran) */}
             <linearGradient id="lineExpenseGrad" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stopColor="#ba1a1a" stopOpacity="0.22" />
+              <stop offset="0%" stopColor="#ba1a1a" stopOpacity="0.12" />
               <stop offset="100%" stopColor="#ba1a1a" stopOpacity="0.0" />
             </linearGradient>
           </defs>
@@ -187,7 +187,7 @@ export default function WeeklyLineChart({ financials, periodLabel = "Bulan Ini" 
             y1={topY}
             x2={svgWidth - 20}
             y2={topY}
-            stroke="#e2e8f0"
+            stroke="#e5dcd2"
             strokeDasharray="4 4"
             strokeWidth="1"
           />
@@ -196,7 +196,7 @@ export default function WeeklyLineChart({ financials, periodLabel = "Bulan Ini" 
             y1={topY + usableHeight / 2}
             x2={svgWidth - 20}
             y2={topY + usableHeight / 2}
-            stroke="#e2e8f0"
+            stroke="#e5dcd2"
             strokeDasharray="4 4"
             strokeWidth="1"
           />
@@ -205,7 +205,7 @@ export default function WeeklyLineChart({ financials, periodLabel = "Bulan Ini" 
             y1={bottomY}
             x2={svgWidth - 20}
             y2={bottomY}
-            stroke="#cbd5e1"
+            stroke="#d6c8bb"
             strokeWidth="1.2"
           />
 
@@ -216,7 +216,7 @@ export default function WeeklyLineChart({ financials, periodLabel = "Bulan Ini" 
               y1={topY - 4}
               x2={xCoords[activePointIndex]}
               y2={bottomY}
-              stroke="#64748b"
+              stroke="#877970"
               strokeDasharray="3 3"
               strokeWidth="1.5"
               className="animate-in fade-in duration-150"
@@ -274,7 +274,7 @@ export default function WeeklyLineChart({ financials, periodLabel = "Bulan Ini" 
                   cx={pt.x}
                   cy={pt.y}
                   r={isActive ? 6.5 : 4.5}
-                  fill="#ffffff"
+                  fill="#fffdfa"
                   stroke="#16a34a"
                   strokeWidth={isActive ? 3.5 : 2.5}
                   className="transition-all duration-150"
@@ -292,7 +292,7 @@ export default function WeeklyLineChart({ financials, periodLabel = "Bulan Ini" 
                   cx={pt.x}
                   cy={pt.y}
                   r={isActive ? 6.5 : 4.5}
-                  fill="#ffffff"
+                  fill="#fffdfa"
                   stroke="#ba1a1a"
                   strokeWidth={isActive ? 3.5 : 2.5}
                   className="transition-all duration-150"
@@ -322,7 +322,7 @@ export default function WeeklyLineChart({ financials, periodLabel = "Bulan Ini" 
                   {w.label}
                 </span>
                 <span className="text-[10px] text-secondary font-medium">
-                  Tgl {w.dates}
+                  {mode === "monthly" ? w.dates : "Tgl " + w.dates}
                 </span>
               </button>
             );
@@ -333,7 +333,7 @@ export default function WeeklyLineChart({ financials, periodLabel = "Bulan Ini" 
       {/* Bottom Summary Bar */}
       <div className="flex items-center justify-between pt-3 mt-2 border-t border-surface-variant/30 text-body-sm font-body-sm text-secondary flex-wrap gap-2">
         <div className="flex items-center gap-1.5 text-xs sm:text-body-sm">
-          <span className="material-symbols-outlined text-sm text-tertiary">trending_up</span>
+          <span style={{ color: "#16a34a" }} className="material-symbols-outlined text-sm ">trending_up</span>
           <span>
             Puncak Pemasukan:{" "}
             <strong className="text-on-surface">
