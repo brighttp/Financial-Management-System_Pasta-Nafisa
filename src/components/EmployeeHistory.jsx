@@ -46,17 +46,17 @@ export default function EmployeeHistory({ businessId, userId, revision }) {
 
   const current = result?.key === requestKey && day.day === getBusinessDay().day ? result : null;
   return (
-    <section className="mt-6 rounded-2xl border border-surface-variant/60 bg-white overflow-hidden" aria-labelledby="employee-history-title">
+    <section className="employee-history mt-6 bg-white overflow-hidden" aria-labelledby="employee-history-title">
       <div className="p-4 flex items-center justify-between gap-3 border-b border-surface-variant/50">
         <div>
           <h2 id="employee-history-title" className="text-sm font-bold">Riwayat hari ini</h2>
-          <p className="text-xs text-secondary mt-1">Hanya yang kamu input hari ini · WIB</p>
+          <p className="text-xs text-secondary mt-1">Catatan transaksi kamu · WIB</p>
         </div>
         <button type="button" aria-label="Muat ulang riwayat" onClick={() => setRefresh(n => n + 1)} className="w-11 h-11 shrink-0 rounded-xl text-secondary hover:bg-surface-container-low flex items-center justify-center"><span aria-hidden="true" className="material-symbols-outlined text-xl">refresh</span></button>
       </div>
       {error ? <div role="alert" className="p-5 text-center text-xs text-primary">{error}<button type="button" className="block mx-auto mt-2 min-h-[44px] font-semibold underline" onClick={() => setRefresh(n => n + 1)}>Coba lagi</button></div>
         : !current ? <p role="status" className="p-6 text-center text-xs text-secondary">Memuat riwayat...</p>
-        : current.rows.length === 0 ? <p className="p-6 text-center text-xs text-secondary">Belum ada transaksi yang kamu input hari ini.</p>
+        : current.rows.length === 0 ? <div className="employee-empty"><span className="material-symbols-outlined" aria-hidden="true">receipt_long</span><h3>Siap untuk catatan pertama</h3><p>Transaksi yang kamu catat hari ini<br />akan tampil di sini.</p></div>
         : <>
           <ul className="divide-y divide-surface-variant/50">
             {current.rows.map(tx => <li key={tx.id} className="p-4">

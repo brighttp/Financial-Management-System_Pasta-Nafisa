@@ -118,3 +118,23 @@
     display: none !important;
   }
 }
+
+/* Employee workspace: warm surfaces and a clear primary action. */
+.employee-space { background: radial-gradient(ellipse at 90% 0%, #eee2d9 0, transparent 45%), #faf7f3; }
+.employee-space main { padding-top: 28px; padding-bottom: 40px; }
+.employee-hero { border-radius: 24px; background: linear-gradient(130deg, #654b50, #49393e 65%, #493c35); border: 1px solid #785f60; box-shadow: 0 12px 28px -18px #49393e99; position: relative; }
+.employee-eyebrow { display: flex; align-items: center; gap: 9px; color: #efdbc7; font-size: 10px; font-weight: 700; letter-spacing: .16em; }
+.employee-eyebrow .material-symbols-outlined { font-size: 21px; padding: 8px; border: 1px solid #ffffff26; border-radius: 12px; background: #ffffff0a; }
+.employee-create { background: linear-gradient(100deg, #c50022, #eb2346); box-shadow: 0 6px 16px #270a1226, inset 0 1px #ffffff30; }
+.employee-create:hover { filter: brightness(1.08); }
+.employee-history { border: 1px solid #e9e0d8; border-radius: 22px; box-shadow: 0 6px 24px -20px #59424960; }
+.employee-history > div:first-child { padding: 20px; border-color: #f0e9e3; }
+.employee-empty { padding: 30px 18px 34px; text-align: center; }
+.employee-empty > .material-symbols-outlined { display: inline-flex; align-items: center; justify-content: center; width: 54px; height: 54px; border-radius: 18px; background: #f7f1eb; color: #9b7e68; font-size: 27px; border: 1px solid #eee3d9; }
+.employee-empty h3 { font-size: 13px; font-weight: 600; color: #594249; margin-top: 14px; }
+.employee-empty p { font-size: 12px; line-height: 1.7; color: #827773; margin-top: 6px; }
+.employee-guide { display: flex; align-items: center; gap: 12px; width: 100%; padding: 18px 16px; margin-top: 18px; text-align: left; border-radius: 18px; border: 1px solid #e9dfd5; background: #fffdf9; color: #594249; transition: background .2s, border-color .2s; }
+.employee-guide:hover { background: #f5ede4; border-color: #cdb9a8; }
+.employee-guide:focus-visible { outline: 2px solid #8b5e64; outline-offset: 3px; }
+.employee-guide-icon { padding: 10px; border-radius: 13px; background: #f2e8dc; color: #8c6e53; font-size: 22px; }
+@media (max-width: 359px) { .employee-guide { gap: 8px; padding: 15px 12px; } .employee-guide-icon { padding: 7px; } }

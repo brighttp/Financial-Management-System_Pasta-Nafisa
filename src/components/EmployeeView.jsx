@@ -33,7 +33,7 @@ export default function EmployeeView() {
   };
 
   return (
-    <div className="min-h-dvh bg-background text-on-surface antialiased">
+    <div className="employee-space min-h-dvh text-on-surface antialiased">
       <main className="max-w-lg mx-auto w-full px-4 py-6 sm:py-10">
         <header className="flex items-center justify-between gap-3 mb-6">
           <div className="flex items-center gap-3 min-w-0">
@@ -48,17 +48,17 @@ export default function EmployeeView() {
           </button>
         </header>
 
-        <section className="overflow-hidden rounded-2xl border border-surface-variant/60 bg-surface-container-lowest shadow-sm" aria-labelledby="employee-title">
-          <div className="relative overflow-hidden bg-gradient-to-br from-[#594249] via-[#49393e] to-[#3f3737] px-5 py-6 sm:px-6 text-white">
+        <section className="employee-hero" aria-labelledby="employee-title">
+          <div className="relative overflow-hidden px-6 pt-6 pb-2 text-white">
             <div className="absolute -top-14 -right-12 w-44 h-44 bg-rose-500/15 rounded-full blur-3xl pointer-events-none" />
             <div className="relative">
-              <span className="material-symbols-outlined text-2xl text-rose-300 mb-4" aria-hidden="true">edit_note</span>
-              <h1 id="employee-title" className="text-xl font-bold tracking-tight">Pencatatan transaksi</h1>
-              <p className="text-sm text-[#e4d8ce] leading-relaxed mt-2">Catat pemasukan atau pengeluaran gerai.</p>
+              <div className="employee-eyebrow"><span className="material-symbols-outlined" aria-hidden="true">edit_note</span>RUANG PEGAWAI</div>
+              <h1 id="employee-title" className="text-[28px] leading-tight font-bold tracking-tight mt-5">Catatan rapi.<br />Kerja lebih mudah.</h1>
+              <p className="text-sm text-[#e4d8ce] leading-relaxed mt-3 max-w-[260px]">Catat setiap pemasukan dan pengeluaran gerai dalam satu tempat.</p>
             </div>
           </div>
-          <div className="p-5 sm:p-6">
-            <button type="button" disabled={!ready} onClick={() => setIsOpen(true)} className="w-full min-h-[48px] px-4 py-3 rounded-xl bg-gradient-to-r from-primary to-rose-500 text-white font-semibold text-sm shadow-sm flex items-center justify-center gap-2 hover:brightness-110 active:scale-[0.98] transition-all disabled:opacity-50 disabled:cursor-not-allowed focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
+          <div className="p-6">
+            <button type="button" disabled={!ready} onClick={() => setIsOpen(true)} className="employee-create w-full min-h-[52px] px-4 py-3 rounded-xl text-white font-semibold text-sm flex items-center justify-center gap-2 active:scale-[0.98] transition-all disabled:opacity-50 disabled:cursor-not-allowed focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
               <span className="material-symbols-outlined text-xl" aria-hidden="true">add</span>Catat Transaksi
             </button>
             {!ready && <p className="text-xs text-primary mt-3 leading-relaxed" role="status">Hubungi owner untuk menyiapkan gerai dan kategori transaksi.</p>}
@@ -70,7 +70,11 @@ export default function EmployeeView() {
         </section>
 
         <EmployeeHistory businessId={business.id} userId={user.id} revision={historyRevision} />
-<button type="button" onClick={() => {  setShowGlossary(true); }} className="w-full text-left px-3 py-3 rounded-xl text-xs font-semibold mt-4 text-[#594249] border border-surface-variant bg-surface-container-lowest flex items-center gap-2"><span className="material-symbols-outlined text-[18px]" aria-hidden="true">menu_book</span>Glosarium Istilah &amp; Rumus</button>
+        <button type="button" onClick={() => setShowGlossary(true)} className="employee-guide">
+          <span className="employee-guide-icon material-symbols-outlined" aria-hidden="true">menu_book</span>
+          <span className="flex-1 min-w-0"><span className="block text-sm font-bold">Glosarium Istilah &amp; Rumus</span><span className="block text-xs mt-1 text-[#80716d] font-normal">Kenali istilah, pahami perhitungannya.</span></span>
+          <span className="material-symbols-outlined text-lg" aria-hidden="true">chevron_right</span>
+        </button>
 
         <div className="flex items-center justify-center gap-2 mt-5 px-2 text-xs text-secondary min-w-0">
           <span className="material-symbols-outlined text-base shrink-0" aria-hidden="true">account_circle</span>
